@@ -1,6 +1,18 @@
 {
   "order": [
     {
+      "project": "anticipate"
+    },
+    {
+      "project": "agentarena"
+    },
+    {
+      "project": "oak"
+    },
+    {
+      "project": "gpt-50m-pytorch"
+    },
+    {
       "project": "stemma"
     },
     {
@@ -13,16 +25,10 @@
       "project": "peytzgames"
     },
     {
-      "project": "agentarena"
-    },
-    {
       "project": "simbolic"
     },
     {
       "project": "anomaly-detection"
-    },
-    {
-      "project": "oak"
     },
     {
       "project": "liferunner"
