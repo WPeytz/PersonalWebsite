@@ -7,12 +7,12 @@
 
 @layer base {
   :root {
-    --color-bg: 252 252 252;
-    --color-bg-elevated: 247 247 247;
+    --color-bg: 250 249 247;
+    --color-bg-elevated: 255 255 255;
     --color-bg-subtle: 240 240 240;
     --color-fg: 10 10 10;
     --color-fg-muted: 82 82 82;
-    --color-fg-subtle: 140 140 140;
+    --color-fg-subtle: 100 100 100;
     --color-border: 230 230 230;
     --color-border-strong: 200 200 200;
     --color-accent: 70 102 220;
@@ -26,7 +26,7 @@
     --color-bg-subtle: 22 22 22;
     --color-fg: 237 237 237;
     --color-fg-muted: 161 161 161;
-    --color-fg-subtle: 107 107 107;
+    --color-fg-subtle: 150 150 150;
     --color-border: 31 31 31;
     --color-border-strong: 42 42 42;
     --color-accent: 124 158 255;
@@ -54,6 +54,11 @@
 
   a {
     @apply text-fg underline-offset-4 decoration-border-strong hover:decoration-accent transition-colors;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-accent));
+    outline-offset: 4px;
   }
 
   code {

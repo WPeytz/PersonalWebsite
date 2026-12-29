@@ -1,12 +1,13 @@
 export const SITE_TITLE = 'William Peytz';
 export const SITE_DESCRIPTION =
-  'AI engineer and startup builder. MSc Human-Centered AI student at DTU. Projects, writing, and CV.';
+  'AI engineer and MSc Human-Centered AI student at DTU exploring proactive intelligence, agent evaluation, and human-computer interaction.';
 export const SITE_URL = 'https://www.williampeytz.com';
 export const AUTHOR = 'William Peytz';
 
 export const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/projects', label: 'Projects' },
+  { href: '/#research', label: 'Research' },
   { href: '/courses', label: 'Courses' },
   { href: '/blog', label: 'Writing' },
   { href: '/about', label: 'About' },

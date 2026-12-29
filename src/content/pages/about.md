@@ -1,16 +1,14 @@
 ---
 title: About
-description: About William Peytz — AI engineer, startup builder, and MSc Human-Centered AI student at DTU. Includes full CV.
-intro: I'm an AI engineer and startup builder based in Copenhagen. I'm currently doing my MSc in Human-Centered AI at the Technical University of Denmark.
+description: About William Peytz — AI engineer and MSc Human-Centered AI student at DTU, exploring proactive intelligence and human-computer interaction.
+intro: "I'm an AI engineer based in Copenhagen, currently pursuing an MSc in Human-Centered AI at the Technical University of Denmark, with expected graduation in June 2027."
 portrait: /portrait.jpg
 ---
 
-What I care about is the gap between an interesting model and a product someone
-actually wants to use. That's pulled me toward rapid prototyping, full-stack
-development, and shipping AI systems with real users — adaptive learning
-platforms, voice agents, anomaly detection pipelines.
+What I care about is the gap between an interesting model and a product someone actually wants to use. My work spans machine learning, agent evaluation, accessible interaction design, and building AI systems for real-world workflows.
 
-## Currently
+## Current interests
 
-- On summer break from DTU
-- Looking for my next opportunity in AI-engineering and startups
+I'm exploring proactive intelligence, computer-use agents, and how to evaluate their reliability and usefulness. I'm especially interested in building intelligent systems that preserve human control and make computing more intuitive.
+
+[Explore my research interests](/#research) or [view my selected work](/#work).

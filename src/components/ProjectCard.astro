@@ -4,37 +4,60 @@ import { ArrowUpRight } from '@lucide/astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
+  featured?: boolean;
+  spotlight?: boolean;
 }
 
-const { project } = Astro.props;
+const { project, featured = false, spotlight = false } = Astro.props;
+const evidence: Record<string, { category: string; lead: string; detail: string; tone: string }> = {
+  anticipate: { category: 'Proactive AI · macOS', lead: 'Context → suggestion → approval', detail: 'An experimental assistant designed around user control.', tone: 'blue' },
+  agentarena: { category: 'Agent evaluation', lead: 'Same task. Different agents.', detail: 'Hidden tests, cost, duration and auditable actions.', tone: 'slate' },
+  oak: { category: 'iOS · Human-computer interaction', lead: '10 participants', detail: 'Usability study of an interactive financial visualization.', tone: 'green' },
+  'gpt-50m-pytorch': { category: 'Machine learning research', lead: '50.8M parameters', detail: '12 Transformer layers · trained on an RTX 2070.', tone: 'violet' },
+  stemma: { category: 'Conversational AI', lead: 'Speech → model → speech', detail: 'Real-time Danish voice pipeline · pilot customer.', tone: 'sand' },
+};
+const highlight = evidence[project.slug];
 ---
 
-<a
-  href={`/projects/${project.slug}`}
-  class="group block rounded-lg border border-border bg-bg-elevated p-5 hover:border-border-strong transition-colors no-underline"
->
-  <div class="flex items-start justify-between gap-4">
-    <div class="flex flex-col gap-1">
-      <h3 class="font-sans font-medium text-fg group-hover:text-accent transition-colors">
-        {project.data.title}
-      </h3>
-      <p class="text-sm text-fg-muted">{project.data.summary}</p>
+<a href={`/projects/${project.slug}`} class:list={['group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-bg-elevated no-underline transition-colors hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent', !featured && 'p-5']}>
+  {featured && highlight && (
+    <div class:list={['evidence-panel flex flex-col justify-between gap-4 p-6 sm:p-8', spotlight ? 'min-h-52' : 'min-h-44', highlight.tone]}>
+      <p class="text-sm font-medium opacity-80">{highlight.category}</p>
+      <div>
+        <p class:list={['font-semibold leading-tight tracking-tightest', spotlight ? 'text-3xl sm:text-5xl' : 'text-3xl']}>{highlight.lead}</p>
+        <p class="mt-3 max-w-lg text-sm leading-relaxed opacity-90">{highlight.detail}</p>
+      </div>
     </div>
-    <ArrowUpRight
-      class="h-4 w-4 flex-shrink-0 text-fg-subtle group-hover:text-accent transition-colors"
-      aria-hidden="true"
-    />
-  </div>
-
-  {
-    project.data.stack.length > 0 && (
-      <ul class="mt-4 flex flex-wrap gap-1.5">
+  )}
+  {featured && !highlight && project.data.heroImage && <img src={project.data.heroImage} alt="" class="aspect-video w-full object-cover" loading="lazy" />}
+  <div class:list={['flex flex-1 flex-col', featured && 'p-6 sm:p-7']}>
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h3 class:list={['font-semibold text-fg transition-colors group-hover:text-accent', featured ? 'text-xl sm:text-2xl' : 'text-base']}>{project.data.title}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-fg-muted">{project.data.summary}</p>
+      </div>
+      <ArrowUpRight class="h-5 w-5 shrink-0 text-fg-muted transition-colors group-hover:text-accent" aria-hidden="true" />
+    </div>
+    {project.data.stack.length > 0 && (
+      <ul class="mt-auto flex flex-wrap gap-2 pt-5">
         {project.data.stack.map((tag) => (
-          <li class="text-xs font-mono text-fg-subtle border border-border rounded px-1.5 py-0.5">
-            {tag}
-          </li>
+          <li class="rounded-full border border-border-strong px-2.5 py-1 text-xs text-fg-muted">{tag}</li>
         ))}
       </ul>
-    )
-  }
+    )}
+  </div>
 </a>
+
+<style>
+  .evidence-panel { color: #162035; background: #e3eaf6; }
+  .evidence-panel.blue { background: linear-gradient(120deg, #dce8f9, #eff4fc); }
+  .evidence-panel.slate { background: #e6e9ef; color: #27364d; }
+  .evidence-panel.green { background: #e2eddf; color: #26452e; }
+  .evidence-panel.violet { background: #eae5f5; color: #46366a; }
+  .evidence-panel.sand { background: #f1e7d8; color: #5f4225; }
+  :global(.dark) .evidence-panel.blue { background: linear-gradient(120deg, #1a2c4c, #243b60); color: #e1edff; }
+  :global(.dark) .evidence-panel.slate { background: #252e40; color: #dce6fa; }
+  :global(.dark) .evidence-panel.green { background: #20382d; color: #d9eedc; }
+  :global(.dark) .evidence-panel.violet { background: #332b4b; color: #ece3ff; }
+  :global(.dark) .evidence-panel.sand { background: #402f23; color: #f9e6d0; }
+</style>
